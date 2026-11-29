@@ -1,19 +1,20 @@
+import { Badge } from '@/components/badge';
+import { Card, CardContent } from '@/components/card';
+import { Button } from '@ui-sdk/react/button';
+import { ArrowLeft } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
-import { Badge } from '@/components/ui/badge';
-import { Card, CardContent } from '@/components/ui/card';
 
 export default function AboutPage() {
   return (
     <div className="mx-auto w-full max-w-5xl px-5 py-10 sm:px-8 sm:py-16">
-      <Link
-        href="/"
-        className="inline-flex items-center rounded-md text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      <Button
+        render={<Link href="/" />}
+        className="inline-flex cursor-pointer items-center rounded-md text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       >
         <ArrowLeft className="mr-1 size-4" aria-hidden="true" />
         Back
-      </Link>
+      </Button>
 
       <header className="mt-8 sm:mt-10">
         <h1 className="font-serif text-4xl tracking-tight sm:text-5xl">About Me</h1>
@@ -75,9 +76,7 @@ function SkillCategory({ title, skills }: { title: string; skills: string[] }) {
       <ul className="mt-3 flex flex-col items-start gap-2">
         {skills.map((skill) => (
           <li key={skill}>
-            <Badge variant="outline" className="font-normal">
-              {skill}
-            </Badge>
+            <Badge>{skill}</Badge>
           </li>
         ))}
       </ul>
@@ -98,7 +97,7 @@ function ExperienceCard({
 }) {
   return (
     <Card className="shadow-none">
-      <CardContent className="p-5 sm:p-6">
+      <CardContent>
         <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
           <h3 className="text-base font-medium">{title}</h3>
           <p className="text-sm text-muted-foreground">{period}</p>
