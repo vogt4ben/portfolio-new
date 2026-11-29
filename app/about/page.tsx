@@ -1,40 +1,37 @@
-import { Badge } from '@/components/ui/badge';
-import { Card, CardContent } from '@/components/ui/card';
+import { Badge } from '@/components/badge';
+import { Card, CardContent } from '@/components/card';
+import BottomNav from '@/components/bottom-nav';
+import ImageWithLoading from '@/components/image-with-loading';
+import TopBlur from '@/components/top-blur';
+import { Button } from '@ui-sdk/react/button';
 import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
-import ImageWithLoading from '@/components/image-with-loading';
-import BottomNav from '@/components/bottom-nav';
-import TopBlur from '@/components/top-blur';
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen flex flex-col max-w-[480px] mx-auto pb-28 pt-16">
-      {/* Top blur effect */}
+    <div id="content" className="min-h-screen flex flex-col max-w-[480px] mx-auto pb-28 pt-16">
       <TopBlur />
 
-      {/* Back button */}
       <div className="px-6 py-4 relative z-0">
-        <Link
-          href="/"
-          className="flex items-center text-sm text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+        <Button
+          render={<Link href="/" />}
+          className="flex items-center text-sm text-muted-foreground transition-colors cursor-pointer hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm"
         >
           <ArrowLeft className="w-4 h-4 mr-1" />
           Back
-        </Link>
+        </Button>
       </div>
 
-      {/* Header */}
       <header className="px-6 mb-6">
         <h1 className="font-['Instrument_Serif'] text-3xl font-bold tracking-tight text-primary">
           About Me
         </h1>
       </header>
 
-      {/* Bio Section */}
       <section className="px-6 mb-8">
         <p className="text-sm mb-4">
-          When I'm not designing or coding, you can find me on the golf course or spending time away
-          from the screen with family and friends.
+          When I&apos;m not designing or coding, you can find me on the golf course or spending time
+          away from the screen with family and friends.
         </p>
         <ImageWithLoading
           src="/golf-course.png"
@@ -45,7 +42,6 @@ export default function AboutPage() {
         />
       </section>
 
-      {/* Skills Section */}
       <section className="px-6 mb-8">
         <h2 className="font-['Instrument_Serif'] text-xl font-bold mb-4">Skills & Expertise</h2>
 
@@ -54,14 +50,11 @@ export default function AboutPage() {
             title="Design"
             skills={['Design Systems', 'Prototyping', 'User Research']}
           />
-
           <SkillCategory title="Frontend" skills={['React', 'TypeScript']} />
-
           <SkillCategory title="Tools" skills={['Figma', 'Cursor', 'Claude Code']} />
         </div>
       </section>
 
-      {/* Experience Section */}
       <section className="px-6 mb-8">
         <h2 className="font-['Instrument_Serif'] text-xl font-bold mb-4">Experience</h2>
 
@@ -72,7 +65,6 @@ export default function AboutPage() {
             period="2022 - Present"
             description="Leading the design of enterprise security products, focusing on user experience and accessibility."
           />
-
           <ExperienceCard
             title="Product Designer"
             company="Quest Diagnostics"
@@ -82,7 +74,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Bottom Navigation */}
       <BottomNav />
     </div>
   );
@@ -93,8 +84,8 @@ function SkillCategory({ title, skills }: { title: string; skills: string[] }) {
     <div>
       <h3 className="text-base font-medium mb-2">{title}</h3>
       <div className="flex flex-col gap-1">
-        {skills.map((skill, index) => (
-          <Badge key={index} variant="outline" className="justify-start font-normal">
+        {skills.map((skill) => (
+          <Badge key={skill} className="justify-start font-normal">
             {skill}
           </Badge>
         ))}

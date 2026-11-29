@@ -1,8 +1,8 @@
 'use client';
 
-import { useState } from 'react';
-import Image from 'next/image';
 import { cn } from '@/lib/utils';
+import Image from 'next/image';
+import { useState } from 'react';
 
 interface ImageWithLoadingProps {
   src: string;
@@ -25,7 +25,6 @@ export default function ImageWithLoading({
 
   return (
     <span className={cn('relative overflow-hidden', className)}>
-      {/* Loading skeleton */}
       {isLoading && (
         <span
           className={cn(
@@ -34,8 +33,6 @@ export default function ImageWithLoading({
           )}
         />
       )}
-
-      {/* Actual image */}
       <Image
         src={src}
         alt={alt}
