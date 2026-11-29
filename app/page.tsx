@@ -1,110 +1,80 @@
-// Removed unused imports related to projects section
-import InlineImageWithLoading from '@/components/inline-image-with-loading';
-import BottomNav from '@/components/bottom-nav';
-import TopBlur from '@/components/top-blur';
+import Image from 'next/image';
+
+const heroLines = [
+  {
+    label: "Hello I'm",
+    value: 'Ben,',
+    image: { src: '/person-image.png', alt: 'Person' },
+  },
+  {
+    label: 'a product',
+    value: 'designer',
+    image: { src: '/laptop.png', alt: 'Laptop' },
+  },
+  {
+    label: 'working at',
+    value: 'Cequence',
+    image: { src: '/cq-logo.png', alt: 'Cequence Security Logo' },
+  },
+  {
+    label: 'based in',
+    value: 'Texas',
+    image: { src: '/texas-image.png', alt: 'Texas' },
+  },
+] as const;
+
+const statements = [
+  "I'm a design engineer who lives in that sweet spot between design and code.",
+  'I believe the codebase is the source of truth for design.',
+  "Great interfaces come down to hundreds of small decisions. The kind that most people won't consciously notice, but will definitely feel.",
+  "The best design work happens when you're close to the code and close to the customer.",
+];
 
 export default function Home() {
   return (
-    <div className="min-h-screen flex flex-col max-w-[480px] mx-auto pb-28 pt-16">
-      {/* Top blur effect */}
-      <TopBlur />
+    <div className="mx-auto w-full max-w-5xl px-5 sm:px-8">
+      <section className="pb-14 pt-12 sm:pb-20 sm:pt-20 lg:pb-24 lg:pt-28">
+        <h1 className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-2 font-serif text-[1.625rem] leading-[1.15] tracking-tight min-[420px]:text-[2rem] sm:gap-x-5 sm:gap-y-3 sm:text-5xl sm:leading-[1.12] lg:gap-y-4 lg:text-7xl">
+          {heroLines.map((line) => (
+            <HeroLine key={line.value} label={line.label} value={line.value} image={line.image} />
+          ))}
+        </h1>
+      </section>
 
-      {/* Hero Section */}
-      <section className="py-12 px-6 flex justify-center">
-        <div className="flex flex-col gap-4">
-          <div className="grid grid-cols-[auto_1fr] gap-x-4 font-['Instrument_Serif'] text-4xl sm:text-5xl md:text-6xl text-foreground mb-3 leading-snug">
-            {/* Row 1 */}
-            <div className="text-right font-normal text-muted-foreground flex items-center justify-end whitespace-nowrap">
-              Hello I'm
-              <InlineImageWithLoading
-                src="/person-image.png"
-                alt="Person"
-                width={50}
-                height={50}
-                className="inline-block align-middle ml-2 rounded-2xl shadow-md w-10 h-10 sm:w-[50px] sm:h-[50px]"
-                priority
-              />
-            </div>
-            <div className="font-bold flex items-center">Ben,</div>
-
-            {/* Row 2 */}
-            <div className="text-right font-normal text-muted-foreground flex items-center justify-end whitespace-nowrap">
-              a product
-              <InlineImageWithLoading
-                src="/laptop.png"
-                alt="Laptop"
-                width={50}
-                height={50}
-                className="inline-block align-middle ml-2 rounded-2xl shadow-md w-10 h-10 sm:w-[50px] sm:h-[50px]"
-                priority
-              />
-            </div>
-            <div className="font-bold flex items-center">designer</div>
-
-            {/* Row 3 */}
-            <div className="text-right font-normal text-muted-foreground flex items-center justify-end whitespace-nowrap">
-              working at
-              <InlineImageWithLoading
-                src="/cq-logo.png"
-                alt="Cequence Security Logo"
-                width={50}
-                height={50}
-                className="inline-block align-middle ml-2 rounded-2xl shadow-md w-10 h-10 sm:w-[50px] sm:h-[50px]"
-                priority
-              />
-            </div>
-            <div className="font-bold flex items-center">Cequence</div>
-
-            {/* Row 4 */}
-            <div className="text-right font-normal text-muted-foreground flex items-center justify-end whitespace-nowrap">
-              based in
-              <InlineImageWithLoading
-                src="/texas-image.png"
-                alt="Texas"
-                width={50}
-                height={50}
-                className="inline-block align-middle ml-2 rounded-2xl shadow-md w-10 h-10 sm:w-[50px] sm:h-[50px]"
-                priority
-              />
-            </div>
-            <div className="font-bold flex items-center">Texas</div>
-          </div>
-          {/* <p className="text-sm text-muted-foreground">
-            Crafting thoughtful digital experiences through design and code
-          </p> */}
+      <section id="about" className="max-w-2xl border-t border-border py-12 sm:py-16 lg:py-20">
+        <div className="space-y-6 text-base leading-relaxed sm:text-lg">
+          {statements.map((statement) => (
+            <p key={statement}>{statement}</p>
+          ))}
         </div>
       </section>
-
-      {/* About Section */}
-      <section id="about" className="px-6">
-        {/* <h2 className="font-['Instrument_Serif'] text-2xl font-bold mb-4 text-center">About</h2> */}
-        <p className="text-sm mb-4 text-muted-foreground">
-          I'm a design engineer who lives in that sweet spot between design and code.
-          <br />
-          <br />
-          I believe the codebase is the source of truth for design.
-          <br />
-          <br />
-          Great interfaces come down to hundreds of small decisions. The kind that most people won't
-          consciously notice, but will definitely feel.
-          <br />
-          <br />
-          The best design work happens when you're close to the code and close to the customer.
-        </p>
-      </section>
-
-      {/* Work Section */}
-      {/* Work Section removed */}
-
-      {/* Process Section removed */}
-
-      {/* Footer */}
-      <footer className="py-6 px-6 text-center">
-        <p className="text-xs text-muted-foreground">© 2026 Ben Vogt</p>
-      </footer>
-
-      {/* Bottom Navigation */}
-      <BottomNav />
     </div>
+  );
+}
+
+function HeroLine({
+  label,
+  value,
+  image,
+}: {
+  label: string;
+  value: string;
+  image: { src: string; alt: string };
+}) {
+  return (
+    <>
+      <span className="inline-flex items-center justify-end gap-2 whitespace-nowrap text-right font-normal text-muted-foreground sm:gap-3">
+        {label}
+        <Image
+          src={image.src}
+          alt={image.alt}
+          width={80}
+          height={80}
+          priority
+          className="size-9 rounded-lg object-cover shadow-sm ring-1 ring-black/10 sm:size-12 sm:rounded-xl lg:size-16 dark:ring-white/15"
+        />
+      </span>
+      <span className="flex items-center text-foreground">{value}</span>
+    </>
   );
 }
