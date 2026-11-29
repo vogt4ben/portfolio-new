@@ -1,3 +1,4 @@
+import { Container } from '@/components/container';
 import Image from 'next/image';
 
 const heroLines = [
@@ -32,7 +33,7 @@ const statements = [
 
 export default function Home() {
   return (
-    <div className="mx-auto w-full max-w-5xl px-5 sm:px-8">
+    <Container>
       <section className="pb-14 pt-12 sm:pb-20 sm:pt-20 lg:pb-24 lg:pt-28">
         <h1 className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 gap-y-2 font-serif text-[1.625rem] leading-[1.15] tracking-tight min-[420px]:text-[2rem] sm:gap-x-5 sm:gap-y-3 sm:text-5xl sm:leading-[1.12] lg:gap-y-4 lg:text-7xl">
           {heroLines.map((line) => (
@@ -41,14 +42,14 @@ export default function Home() {
         </h1>
       </section>
 
-      <section id="about" className="max-w-2xl border-t border-border py-12 sm:py-16 lg:py-20">
+      <section id="about" className="border-t border-border py-12 sm:py-16 lg:py-20">
         <div className="space-y-6 text-base leading-relaxed sm:text-lg">
           {statements.map((statement) => (
             <p key={statement}>{statement}</p>
           ))}
         </div>
       </section>
-    </div>
+    </Container>
   );
 }
 

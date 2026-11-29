@@ -1,6 +1,7 @@
 'use client';
 
 import '@/components/agent';
+import { Container } from '@/components/container';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { cn } from '@/lib/utils';
 import { Button } from '@ui-sdk/react/button';
@@ -20,7 +21,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/80 bg-background/85 backdrop-blur-md">
-      <div className="mx-auto grid w-full max-w-5xl grid-cols-[1fr_auto] items-center gap-x-3 px-5 py-3 sm:px-8 md:h-16 md:grid-cols-[auto_1fr_auto] md:py-0">
+      <Container className="grid grid-cols-[1fr_auto] items-center gap-x-3 py-3 md:h-16 md:grid-cols-[auto_1fr_auto] md:py-0">
         <Button
           render={<Link href="/" />}
           className={cn(
@@ -68,7 +69,7 @@ export function SiteHeader() {
         <div className="col-start-2 row-start-1 md:col-start-3">
           <ThemeToggle />
         </div>
-      </div>
+      </Container>
     </header>
   );
 }

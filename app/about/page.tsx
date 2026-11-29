@@ -1,4 +1,5 @@
 import { Badge } from '@/components/badge';
+import { Container } from '@/components/container';
 import { Card, CardContent } from '@/components/card';
 import { Button } from '@ui-sdk/react/button';
 import { ArrowLeft } from 'lucide-react';
@@ -7,7 +8,7 @@ import Link from 'next/link';
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto w-full max-w-5xl px-5 py-10 sm:px-8 sm:py-16">
+    <Container className="py-10 sm:py-16">
       <Button
         render={<Link href="/" />}
         className="inline-flex cursor-pointer items-center rounded-md text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
@@ -65,7 +66,7 @@ export default function AboutPage() {
           />
         </div>
       </section>
-    </div>
+    </Container>
   );
 }
 
