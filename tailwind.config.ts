@@ -13,8 +13,7 @@ const config = {
     },
     extend: {
       fontFamily: {
-        sans: ['var(--font-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        serif: ['var(--font-serif)', 'ui-serif', 'Georgia', 'serif'],
+        sans: ['var(--font-sans)'],
       },
       colors: {
         border: 'hsl(var(--border))',

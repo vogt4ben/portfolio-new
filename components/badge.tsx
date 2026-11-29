@@ -8,7 +8,7 @@ function Badge({ className, render, ...props }: PartProps<'div'>) {
       ...props,
       'data-slot': 'badge',
       className: cn(
-        'inline-flex w-fit items-center rounded-full border border-border px-2.5 py-0.5 text-xs font-normal text-foreground',
+        'inline-flex w-fit items-center justify-center rounded-full border px-2.5 py-0.5 text-xs font-semibold text-foreground transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2',
         className
       ),
     },

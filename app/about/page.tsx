@@ -1,45 +1,51 @@
 import { Badge } from '@/components/badge';
-import { Container } from '@/components/container';
 import { Card, CardContent } from '@/components/card';
+import BottomNav from '@/components/bottom-nav';
+import ImageWithLoading from '@/components/image-with-loading';
+import TopBlur from '@/components/top-blur';
 import { Button } from '@ui-sdk/react/button';
 import { ArrowLeft } from 'lucide-react';
-import Image from 'next/image';
 import Link from 'next/link';
 
 export default function AboutPage() {
   return (
-    <Container className="py-10 sm:py-16">
-      <Button
-        render={<Link href="/" />}
-        className="inline-flex cursor-pointer items-center rounded-md text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-      >
-        <ArrowLeft className="mr-1 size-4" aria-hidden="true" />
-        Back
-      </Button>
+    <div id="content" className="min-h-screen flex flex-col max-w-[480px] mx-auto pb-28 pt-16">
+      <TopBlur />
 
-      <header className="mt-8 sm:mt-10">
-        <h1 className="font-serif text-4xl tracking-tight sm:text-5xl">About Me</h1>
+      <div className="px-6 py-4 relative z-0">
+        <Button
+          render={<Link href="/" />}
+          className="flex items-center text-sm text-muted-foreground transition-colors cursor-pointer hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-sm"
+        >
+          <ArrowLeft className="w-4 h-4 mr-1" />
+          Back
+        </Button>
+      </div>
+
+      <header className="px-6 mb-6">
+        <h1 className="font-['Instrument_Serif'] text-3xl font-bold tracking-tight text-primary">
+          About Me
+        </h1>
       </header>
 
-      <section className="mt-8 grid items-start gap-8 md:mt-12 md:grid-cols-2 md:gap-14">
-        <p className="text-base leading-relaxed sm:text-lg">
+      <section className="px-6 mb-8">
+        <p className="text-sm mb-4">
           When I&apos;m not designing or coding, you can find me on the golf course or spending time
           away from the screen with family and friends.
         </p>
-        <Image
+        <ImageWithLoading
           src="/golf-course.png"
           alt="On the golf course"
-          width={500}
-          height={574}
-          priority
-          sizes="(min-width: 768px) 28rem, 100vw"
-          className="aspect-[500/574] w-full rounded-xl object-cover"
+          width={800}
+          height={600}
+          className="w-full rounded-xl object-cover mb-4 aspect-[4/3]"
         />
       </section>
 
-      <section className="mt-16 sm:mt-24">
-        <h2 className="font-serif text-3xl tracking-tight">Skills & Expertise</h2>
-        <div className="mt-8 grid gap-10 sm:grid-cols-3">
+      <section className="px-6 mb-8">
+        <h2 className="font-['Instrument_Serif'] text-xl font-bold mb-4">Skills & Expertise</h2>
+
+        <div className="grid grid-cols-3 gap-4">
           <SkillCategory
             title="Design"
             skills={['Design Systems', 'Prototyping', 'User Research']}
@@ -49,9 +55,10 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="mt-16 sm:mt-24">
-        <h2 className="font-serif text-3xl tracking-tight">Experience</h2>
-        <div className="mt-8 space-y-4">
+      <section className="px-6 mb-8">
+        <h2 className="font-['Instrument_Serif'] text-xl font-bold mb-4">Experience</h2>
+
+        <div className="space-y-4">
           <ExperienceCard
             title="Senior Product Designer"
             company="Cequence Security"
@@ -66,21 +73,23 @@ export default function AboutPage() {
           />
         </div>
       </section>
-    </Container>
+
+      <BottomNav />
+    </div>
   );
 }
 
 function SkillCategory({ title, skills }: { title: string; skills: string[] }) {
   return (
     <div>
-      <h3 className="text-base font-medium">{title}</h3>
-      <ul className="mt-3 flex flex-col items-start gap-2">
+      <h3 className="text-base font-medium mb-2">{title}</h3>
+      <div className="flex flex-col gap-1">
         {skills.map((skill) => (
-          <li key={skill}>
-            <Badge>{skill}</Badge>
-          </li>
+          <Badge key={skill} className="justify-start font-normal">
+            {skill}
+          </Badge>
         ))}
-      </ul>
+      </div>
     </div>
   );
 }
@@ -97,14 +106,14 @@ function ExperienceCard({
   description: string;
 }) {
   return (
-    <Card className="shadow-none">
-      <CardContent>
-        <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+    <Card className="overflow-hidden">
+      <CardContent className="p-4">
+        <div className="flex justify-between items-start mb-1">
           <h3 className="text-base font-medium">{title}</h3>
-          <p className="text-sm text-muted-foreground">{period}</p>
+          <span className="text-xs text-muted-foreground">{period}</span>
         </div>
-        <p className="mt-1 text-sm font-medium text-muted-foreground">{company}</p>
-        <p className="mt-3 text-sm leading-relaxed">{description}</p>
+        <p className="text-sm font-medium text-muted-foreground mb-2">{company}</p>
+        <p className="text-sm">{description}</p>
       </CardContent>
     </Card>
   );

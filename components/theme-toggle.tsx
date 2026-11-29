@@ -1,5 +1,6 @@
 'use client';
 
+import '@/components/agent';
 import { Toggle, ToggleIcon } from '@ui-sdk/react/toggle';
 import { Moon, Sun } from 'lucide-react';
 import { useTheme } from 'next-themes';
@@ -7,8 +8,6 @@ import { useEffect, useState } from 'react';
 
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
-  // Server and first client render stay unpressed. next-themes sets the
-  // system class before hydration, so reading it here would mismatch.
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -22,7 +21,7 @@ export function ThemeToggle() {
       aria-label="Color theme"
       pressed={isDark}
       onPressedChange={(pressed) => setTheme(pressed ? 'dark' : 'light')}
-      className="inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-md border border-input bg-background text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background [&_svg]:size-4"
+      className="fixed right-3 top-3 z-50 inline-flex size-8 cursor-pointer items-center justify-center rounded-full border border-border bg-background/80 text-foreground shadow-sm backdrop-blur-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-3.5"
     >
       <ToggleIcon>{isDark ? <Sun /> : <Moon />}</ToggleIcon>
     </Toggle>

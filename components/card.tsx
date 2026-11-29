@@ -7,7 +7,10 @@ function Card({ className, render, ...props }: PartProps<'div'>) {
     {
       ...props,
       'data-slot': 'card',
-      className: cn('rounded-xl border bg-card text-card-foreground shadow-sm', className),
+      className: cn(
+        'rounded-[1rem] border bg-card text-card-foreground shadow-[0px_2px_0px_rgba(0,0,0,0.1)]',
+        className
+      ),
     },
     render
   );
@@ -19,7 +22,7 @@ function CardContent({ className, render, ...props }: PartProps<'div'>) {
     {
       ...props,
       'data-slot': 'card-content',
-      className: cn('p-5 sm:p-6', className),
+      className: cn('p-6 pt-0', className),
     },
     render
   );
